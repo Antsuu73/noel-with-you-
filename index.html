@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giáng Sinh An Lành</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sky.css">
+  <link rel="stylesheet" href="css/aurora.css">
+  <link rel="stylesheet" href="css/moon.css">
+  <link rel="stylesheet" href="css/clouds.css">
+  <link rel="stylesheet" href="css/landscape.css">
+  <link rel="stylesheet" href="css/snow.css">
+  <link rel="stylesheet" href="css/tree.css">
+  <link rel="stylesheet" href="css/santa.css">
+  <link rel="stylesheet" href="css/gifts.css">
+  <link rel="stylesheet" href="css/greeting.css">
+  <link rel="stylesheet" href="css/ui.css">
+</head>
+<body>
+  <main class="scene">
+    <div class="sky"></div>
+    <div class="aurora a1"></div>
+    <div class="aurora a2"></div>
+    <div class="aurora a3"></div>
+    <canvas id="stars" class="layer-canvas"></canvas>
+    <div class="bokeh b1"></div>
+    <div class="bokeh b2"></div>
+    <div class="bokeh b3"></div>
+    <div class="moon" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="cloud-wrap" aria-hidden="true">
+      <div class="cloud c1"></div>
+      <div class="cloud c2"></div>
+      <div class="cloud c3"></div>
+    </div>
+
+    <div class="santa-fly" aria-hidden="true">
+      <div class="santa-bob">
+        <svg class="santa-svg" viewBox="0 0 640 170">
+          <g class="deer d1">
+            <ellipse cx="78" cy="98" rx="36" ry="14" fill="#8b5a34"/>
+            <path d="M104 92 Q124 78 136 62" stroke="#8b5a34" stroke-width="11" fill="none" stroke-linecap="round"/>
+            <circle cx="146" cy="58" r="13" fill="#a56b3e"/>
+            <circle cx="151" cy="56" r="1.7" fill="#1c120c"/>
+            <path d="M136 50 L128 30 M136 50 L138 26 M136 50 L146 30" stroke="#4a2e18" stroke-width="2" fill="none"/>
+            <path d="M150 46 L156 24 M150 46 L168 34" stroke="#4a2e18" stroke-width="2" fill="none"/>
+            <ellipse cx="50" cy="94" rx="8" ry="5" fill="#6e4528"/>
+            <rect class="leg" x="54" y="106" width="5" height="26" rx="2" fill="#5c3a22"/>
+            <rect class="leg b" x="70" y="106" width="5" height="26" rx="2" fill="#5c3a22"/>
+            <rect class="leg" x="90" y="106" width="5" height="26" rx="2" fill="#5c3a22"/>
+            <rect class="leg b" x="106" y="106" width="5" height="26" rx="2" fill="#5c3a22"/>
+          </g>
+          <g class="deer d2">
+            <ellipse cx="196" cy="100" rx="36" ry="14" fill="#8b5a34"/>
+            <path d="M222 94 Q242 80 254 64" stroke="#8b5a34" stroke-width="11" fill="none" stroke-linecap="round"/>
+            <circle cx="264" cy="60" r="13" fill="#a56b3e"/>
+            <circle cx="269" cy="58" r="1.7" fill="#1c120c"/>
+            <path d="M254 52 L246 32 M254 52 L256 28 M254 52 L264 32" stroke="#4a2e18" stroke-width="2" fill="none"/>
+            <path d="M268 48 L274 26 M268 48 L286 36" stroke="#4a2e18" stroke-width="2" fill="none"/>
+            <ellipse cx="168" cy="96" rx="8" ry="5" fill="#6e4528"/>
+            <rect class="leg b" x="172" y="108" width="5" height="26" rx="2" fill="#5c3a22"/>
+            <rect class="leg" x="188" y="108" width="5" height="26" rx="2" fill="#5c3a22"/>
+            <rect class="leg b" x="208" y="108" width="5" height="26" rx="2" fill="#5c3a22"/>
+            <rect class="leg" x="224" y="108" width="5" height="26" rx="2" fill="#5c3a22"/>
+          </g>
+          <path class="rein" d="M150 74 C 210 92, 280 104, 330 108" fill="none" stroke="#e6c56e" stroke-width="1.6"/>
+          <g class="sleigh">
+            <path d="M312 124 Q334 154 400 150 H486 Q518 150 526 126" fill="none" stroke="#f0d78c" stroke-width="4" stroke-linecap="round"/>
+            <path d="M328 114 L512 98 L524 120 L340 134 Z" fill="#d61f2c"/>
+            <path d="M328 114 L512 98 L508 106 L334 122 Z" fill="#ff6168"/>
+            <rect x="438" y="64" width="48" height="40" rx="8" fill="#c41624"/>
+            <circle cx="462" cy="58" r="14" fill="#f6d2b8"/>
+            <path d="M448 54 L462 28 L480 56 Z" fill="#c41624"/>
+            <circle cx="480" cy="56" r="5" fill="#fff"/>
+            <ellipse cx="462" cy="66" rx="10" ry="7" fill="#fff"/>
+            <path d="M454 68 Q470 84 456 96" stroke="#f4f4f4" stroke-width="3" fill="none"/>
+            <rect x="400" y="96" width="20" height="16" rx="2" fill="#1f8a4c"/>
+            <path d="M410 96 v16 M400 104 h20" stroke="#f0d78c" stroke-width="2"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="hill far"></div>
+    <div id="town-lights" class="town-lights"></div>
+    <div class="hill mid"></div>
+    <div class="mist"></div>
+    <div id="forest" class="forest"></div>
+    <div class="village" aria-hidden="true">
+      <div class="house">
+        <div class="top"><div class="chimney"><i></i><i></i><i></i></div><div class="roof"></div><i class="icicle"></i><i class="icicle"></i><i class="icicle"></i></div>
+        <div class="body"><span class="win"></span><span class="door"></span><span class="win"></span></div>
+      </div>
+      <div class="house church">
+        <div class="steeple"><b></b></div>
+        <div class="top"><div class="roof"></div><i class="icicle"></i><i class="icicle"></i><i class="icicle"></i></div>
+        <div class="body"><span class="win"></span><span class="door"></span><span class="win"></span></div>
+      </div>
+      <div class="house">
+        <div class="top"><div class="chimney"><i></i><i></i><i></i></div><div class="roof"></div><i class="icicle"></i><i class="icicle"></i><i class="icicle"></i></div>
+        <div class="body"><span class="win"></span><span class="door"></span><span class="win"></span></div>
+      </div>
+      <div class="house">
+        <div class="top"><div class="roof"></div><i class="icicle"></i><i class="icicle"></i><i class="icicle"></i></div>
+        <div class="body"><span class="win"></span><span class="win"></span></div>
+      </div>
+      <div class="house">
+        <div class="top"><div class="chimney"><i></i><i></i><i></i></div><div class="roof"></div><i class="icicle"></i><i class="icicle"></i><i class="icicle"></i></div>
+        <div class="body"><span class="win"></span><span class="door"></span><span class="win"></span></div>
+      </div>
+      <div class="house">
+        <div class="top"><div class="roof"></div><i class="icicle"></i><i class="icicle"></i><i class="icicle"></i></div>
+        <div class="body"><span class="win"></span><span class="win"></span></div>
+      </div>
+    </div>
+    <div class="ground"></div>
+    <div id="sparkles" class="sparkles"></div>
+
+    <div class="tree-anchor">
+      <div class="tree-glow"></div>
+      <div class="tree" id="tree" tabindex="0" role="button" aria-label="Cây thông, bấm để đèn sáng hơn">
+        <div class="star-wrap"><span>★</span></div>
+        <div class="tier t1"></div>
+        <div class="tier t2"></div>
+        <div class="tier t3"></div>
+        <div class="tier t4"></div>
+        <div class="trunk"></div>
+        <svg class="garland" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path d="M36 30 Q50 38 64 30"/>
+          <path d="M26 50 Q50 62 74 50"/>
+          <path d="M14 72 Q50 88 86 72"/>
+        </svg>
+        <div class="lights"></div>
+        <div class="ornaments"></div>
+      </div>
+      <div class="gifts" id="gifts">
+        <button type="button" class="gift red" aria-label="Mở hộp quà đỏ"><span class="lid"></span><span class="box"></span><span class="bow"></span><span class="msg"></span></button>
+        <button type="button" class="gift green" aria-label="Mở hộp quà xanh"><span class="lid"></span><span class="box"></span><span class="bow"></span><span class="msg"></span></button>
+        <button type="button" class="gift gold" aria-label="Mở hộp quà vàng"><span class="lid"></span><span class="box"></span><span class="bow"></span><span class="msg"></span></button>
+      </div>
+    </div>
+
+    <header class="greeting">
+      <div class="bells" aria-hidden="true"><span></span><span></span></div>
+      <p class="kicker">Đêm Giáng Sinh</p>
+      <h1>Merry Christmas</h1>
+      <p class="sub">Giáng Sinh an lành</p>
+    </header>
+    <p id="wish" class="sr" aria-live="polite"></p>
+
+    <canvas id="snow" class="layer-canvas"></canvas>
+    <div id="snow-front" class="snow-front"></div>
+    <div id="cursor" class="cursor-glow"></div>
+    <button id="music" class="music" type="button" aria-pressed="false">♪ <span>Nhạc</span></button>
+    <audio id="bgMusic" loop>
+      <source src="asset/noel.mp3" type="audio/mpeg">
+  </audio>
+  </main>
+  <script src="js/stars.js"></script>
+  <script src="js/snow.js"></script>
+  <script src="js/landscape.js"></script>
+  <script src="js/tree.js"></script>
+  <script src="js/gifts.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/parallax.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

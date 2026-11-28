@@ -1,0 +1,46 @@
+.cursor-glow {
+  position: fixed;
+  z-index: 16;
+  width: 150px;
+  height: 150px;
+  margin: -75px 0 0 -75px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 230, 180, 0.2), transparent 66%);
+  mix-blend-mode: screen;
+}
+
+.music {
+  position: absolute;
+  z-index: 20;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  background: rgba(8, 16, 32, 0.48);
+  color: #fff6e0;
+  font: 15px "Segoe UI", sans-serif;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.music:hover { background: rgba(20, 32, 58, 0.72); }
+.music:focus-visible { outline: 2px solid #ffe1a8; outline-offset: 3px; }
+
+.music.is-on {
+  background: rgba(180, 32, 48, 0.82);
+  animation: musicPulse 1.3s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+  50% { box-shadow: 0 0 0 6px rgba(255, 120, 120, 0.18); }
+}
+
+@media (pointer: coarse) {
+  .cursor-glow { display: none; }
+}

@@ -1,0 +1,39 @@
+.aurora {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  height: 42%;
+  z-index: 1;
+  pointer-events: none;
+  filter: blur(26px);
+  mix-blend-mode: screen;
+  opacity: 0.72;
+  animation: auroraWave 16s ease-in-out infinite alternate;
+}
+
+.a1 {
+  top: -4%;
+  background: linear-gradient(100deg, transparent 5%, rgba(90, 255, 190, 0.28), rgba(110, 90, 255, 0.22), rgba(90, 220, 255, 0.28), transparent 95%);
+}
+
+.a2 {
+  top: 8%;
+  height: 28%;
+  opacity: 0.5;
+  animation-duration: 21s;
+  animation-delay: -6s;
+  background: linear-gradient(80deg, transparent, rgba(170, 255, 210, 0.2), rgba(255, 170, 220, 0.16), transparent);
+}
+
+.a3 {
+  top: 18%;
+  height: 22%;
+  opacity: 0.4;
+  animation-duration: 26s;
+  background: linear-gradient(110deg, transparent, rgba(255, 120, 140, 0.2), rgba(255, 206, 130, 0.16), transparent);
+}
+
+@keyframes auroraWave {
+  from { transform: translateX(-4%) skewX(-8deg) scaleY(1); }
+  to { transform: translateX(5%) skewX(6deg) scaleY(1.25); }
+}

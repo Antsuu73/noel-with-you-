@@ -1,0 +1,62 @@
+.santa-fly {
+  position: absolute;
+  z-index: 5;
+  top: 30%;
+  left: 0;
+  width: min(560px, 74vw);
+  pointer-events: none;
+  animation: santaFly 30s linear -14s infinite;
+}
+
+.santa-bob { animation: santaBob 1.15s ease-in-out infinite; }
+
+.santa-svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.deer {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: deerHop 0.46s ease-in-out infinite;
+}
+
+.d2 { animation-delay: 0.2s; }
+
+.leg {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: legRun 0.34s ease-in-out infinite;
+}
+
+.leg.b { animation-delay: 0.17s; }
+
+.rein {
+  stroke-dasharray: 4 6;
+  animation: reinFlow 1.2s linear infinite;
+}
+
+@keyframes santaFly {
+  from { transform: translate3d(-48vw, 0, 0); }
+  to { transform: translate3d(112vw, 0, 0); }
+}
+
+@keyframes santaBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(7px); }
+}
+
+@keyframes deerHop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes legRun {
+  0%, 100% { transform: rotate(16deg); }
+  50% { transform: rotate(-18deg); }
+}
+
+@keyframes reinFlow {
+  to { stroke-dashoffset: -20; }
+}
+
+@media (max-width: 800px) {
+  .santa-fly { top: 30%; }
+}
