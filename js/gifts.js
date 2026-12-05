@@ -1,6 +1,6 @@
 (function (N) {
   var WISHES = [
-    "Thương nhi nhìu lúm ><",
+    "Thương nhi nhìu lúm á",
     "Giáng sinh dui dẻ nhoa",
     "You are my everything.",
     "I luv you forever",
@@ -25,9 +25,20 @@
           gift.dataset.wish = nextWish();
           msg.textContent = gift.dataset.wish;
         }
-        var open = gift.classList.toggle("open");
-        live.textContent = open ? gift.dataset.wish : "";
+        var willOpen = !gift.classList.contains("open");
+        gifts.forEach(function (other) {
+          if (other !== gift) other.classList.remove("open");
+        });
+        gift.classList.toggle("open", willOpen);
+        live.textContent = willOpen ? gift.dataset.wish : "";
       });
+    });
+
+    document.addEventListener("click", function () {
+      gifts.forEach(function (gift) {
+        gift.classList.remove("open");
+      });
+      live.textContent = "";
     });
   };
 })(window.Noel = window.Noel || {});
