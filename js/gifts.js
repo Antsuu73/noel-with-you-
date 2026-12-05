@@ -1,11 +1,11 @@
 (function (N) {
   var WISHES = [
-    "Chúc bạn một mùa Noel ấm áp.",
-    "An lành, hạnh phúc và thật nhiều tiếng cười.",
-    "Tuyết đã rơi — năm mới sẽ dịu dàng.",
-    "Merry Christmas. Giữ lấy điều ấm áp.",
-    "Một điều ước nhỏ cho đêm nay.",
-    "Bình an cho bạn và những người thân."
+    "Thương nhi nhìu lúm ><",
+    "Giáng sinh dui dẻ nhoa",
+    "You are my everything.",
+    "I luv you forever",
+    "Cảm ơn vì đã đến với tui nha <3",
+    "Giữ gìn sức khỏe nha bệnh tui sót"
   ];
 
   N.initGifts = function (box, live) {

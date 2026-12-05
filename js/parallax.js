@@ -1,4 +1,4 @@
-(function (N) {
+ (function (N) {
   N.initParallax = function () {
     if (N.reduced || !window.matchMedia("(pointer: fine)").matches) return;
     var parts = [
